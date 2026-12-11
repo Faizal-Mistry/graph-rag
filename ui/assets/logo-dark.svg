@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 36" width="188" height="36">
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M7 8C18 8 16 18 24 18" stroke="#0B8A84"/>
+    <path d="M7 28C18 28 16 18 24 18" stroke="#0B8A84"/>
+    <path d="M24 18C32 18 30 8 41 8" stroke="#C27528"/>
+    <path d="M24 18C32 18 30 28 41 28" stroke="#C27528"/>
+  </g>
+  <circle cx="24" cy="18" r="5.5" fill="#0C3038"/>
+  <text x="54" y="25" fill="#0C3038" font-family="'Schibsted Grotesk','Segoe UI',sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">10-K Graph</text>
+</svg>

@@ -1,0 +1,171 @@
+/* Colour meaning: teal = holdings (CSV), ochre = filings (PDF), plum = memory.
+   Base colours, fonts and radii are set in .streamlit/config.toml. */
+:root {
+  --ink: #12232b;
+  --muted: #52656e;
+  --line: #d5dee1;
+  --panel: #ffffff;
+  --petrol: #0e5a63;
+  --petrol-deep: #0c3038;
+  --holdings: #0b6e6a;
+  --holdings-soft: #dcefed;
+  --filings: #95480b;
+  --filings-soft: #f9e8d6;
+  --memory: #74398f;
+  --memory-soft: #f0e4f5;
+  --error: #b3261e;
+  --lift: 0 0 0 1px rgb(18 35 43 / 0.06), 0 1px 2px rgb(18 35 43 / 0.06), 0 6px 18px -8px rgb(18 35 43 / 0.14);
+}
+
+.stApp { -webkit-font-smoothing: antialiased; }
+.stApp h1, .stApp h2, .stApp h3 { text-wrap: balance; letter-spacing: -0.02em; }
+.stApp p, .stApp li { text-wrap: pretty; }
+[data-testid="stMainBlockContainer"] { max-width: 1320px; padding-block: 3.25rem 7rem; }
+[data-testid="stHeader"] { background: #f2f5f6; }
+
+.ink-holdings { color: var(--holdings); }
+.ink-filings { color: var(--filings); }
+.ink-memory { color: var(--memory); }
+.intro { font-size: 1.1rem; line-height: 1.55; color: var(--muted); max-width: 62ch; margin: 0; }
+.intro b { font-weight: 650; }
+
+.tag {
+  display: inline-block; padding: 2px 9px; margin-inline-end: 4px; border-radius: 6px;
+  font-size: 0.78rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
+  background: #e6ecee; color: #3a4d56;
+}
+.tag-holdings { background: var(--holdings-soft); color: var(--holdings); }
+.tag-filings { background: var(--filings-soft); color: var(--filings); }
+.tag-memory { background: var(--memory-soft); color: var(--memory); }
+
+/* ---- Sidebar ---- */
+.side-label { margin: 1rem 0 0; font-size: 0.82rem; font-weight: 600; color: #a5bfc5; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--muted); opacity: 1; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: #a5bfc5; }
+[data-testid="stSidebarNavLink"] { min-height: 40px; }
+.st-key-conversations button {
+  justify-content: flex-start; min-height: 40px; padding: 6px 10px; border-radius: 8px; color: #d3e1e4;
+  transition: background-color 120ms ease-out;
+}
+.st-key-conversations button > div { justify-content: flex-start; min-width: 0; width: 100%; }
+.st-key-conversations button p {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; text-align: start;
+}
+[class*="st-key-conversation_current_"] button { background: #1b4e58; color: #fff; }
+.st-key-profile { margin-top: 1rem; }
+
+/* ---- Ask: welcome ---- */
+.st-key-welcome { max-width: 860px; margin: 7vh auto 0; gap: 1.1rem; }
+.st-key-welcome h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.08; max-width: 24ch; }
+[class*="st-key-starter_"] { gap: 0.35rem; margin-top: 0.75rem; }
+.starter-note { margin: 0; font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+.st-key-starter_holdings .starter-note { color: var(--holdings); }
+.st-key-starter_filings .starter-note { color: var(--filings); }
+.st-key-starter_memory .starter-note { color: var(--memory); }
+[class*="st-key-starter_"] button {
+  min-height: 84px; padding: 14px 18px; border: 1px solid transparent; border-radius: 14px;
+  background: var(--panel); box-shadow: var(--lift); justify-content: flex-start; align-items: flex-start;
+  transition: box-shadow 150ms ease-out, transform 150ms ease-out;
+}
+[class*="st-key-starter_"] button > div { justify-content: flex-start; }
+[class*="st-key-starter_"] button p { text-align: start; font-size: 1rem; line-height: 1.4; }
+
+/* ---- Ask: thread ---- */
+/* Streamlit keeps the old page faded until a run ends; don't show it under the first question. */
+.stApp:has(.st-key-thread) [class*="st-key-starter_"] { display: none; }
+.st-key-thread { gap: 1.1rem; }
+[class*="st-key-question_"] p {
+  width: fit-content; max-width: 82%; margin: 0; margin-inline-start: auto;
+  padding: 11px 16px; border-radius: 16px 16px 4px 16px; background: #0e4a53; color: #fff;
+  overflow-wrap: anywhere; white-space: pre-wrap;
+}
+[class*="st-key-answer_"] {
+  padding: 18px 22px 12px; border-radius: 16px; background: var(--panel); box-shadow: var(--lift); gap: 0.7rem;
+}
+[class*="st-key-answer_selected_"] {
+  box-shadow: 0 0 0 1.5px var(--petrol), 0 6px 18px -8px rgb(18 35 43 / 0.2);
+}
+[class*="st-key-answer_"] p, [class*="st-key-answer_"] li { line-height: 1.6; overflow-wrap: anywhere; }
+.meta { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.st-key-thread [data-testid="stFeedback"] button { min-width: 40px; min-height: 40px; }
+.stApp :is(.learned-list, .steps, .recent) { list-style: none; margin: 0; padding: 0; }
+.stApp .learned { font-size: 0.92rem; margin: 4px 0; color: var(--muted); }
+
+/* ---- Evidence: the path from question to answer ---- */
+[class*="st-key-evidence"] { padding: 20px 22px; border-radius: 16px; background: #e5ecee; gap: 0.75rem; }
+.st-key-evidence [data-testid="stCode"] pre,
+.st-key-memory_reasoning [data-testid="stCode"] pre { background: var(--petrol-deep); color: #dcebee; }
+.st-key-evidence [data-testid="stCode"] pre *,
+.st-key-memory_reasoning [data-testid="stCode"] pre * { color: inherit !important; }
+.st-key-evidence [data-testid="stExpander"] details { background: var(--panel); }
+.lede { margin: 0; font-size: 0.92rem; line-height: 1.7; color: var(--muted); }
+.passage {
+  margin: 0; max-height: 260px; overflow: auto; overscroll-behavior: contain; white-space: pre-wrap;
+  font-size: 0.88rem; line-height: 1.6;
+}
+.stApp .steps .step { position: relative; margin: 0; padding: 0 0 16px 26px; font-size: 0.92rem; }
+.steps .step::before {
+  content: ""; position: absolute; inset-inline-start: 2px; top: 5px; width: 11px; height: 11px;
+  border-radius: 50%; background: var(--dot, #5d747d);
+}
+.steps .step:not(:last-child)::after {
+  content: ""; position: absolute; inset-inline-start: 6.5px; top: 20px; bottom: -1px; width: 2px; background: #b9c8cd;
+}
+.stApp .steps .step:last-child { padding-bottom: 0; }
+.steps strong { display: block; font-weight: 600; color: var(--ink); }
+.steps span { display: block; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.step-holdings { --dot: var(--holdings); }
+.step-filings { --dot: var(--filings); }
+.step-memory { --dot: var(--memory); }
+.step-error { --dot: var(--error); }
+.steps .step-running::before { background: transparent; border: 2.5px solid var(--petrol); box-sizing: border-box; }
+.steps .step-running strong::after { content: "…"; }
+
+/* ---- Companies ---- */
+.st-key-bridge_panel, .st-key-matrix_panel {
+  padding: 22px 24px 18px; border-radius: 18px; background: var(--panel); box-shadow: var(--lift);
+}
+.matrix-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.matrix { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.92rem; }
+.matrix th, .matrix td { padding: 9px 10px; border: 0; border-bottom: 1px solid var(--line); text-align: center; }
+.matrix thead th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.matrix th:first-child { text-align: start; }
+.matrix tbody th { font-weight: 500; }
+.dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: #c27528; vertical-align: middle; }
+
+/* ---- Memory ---- */
+.st-key-memory_long, .st-key-memory_short, .st-key-memory_reasoning {
+  padding: 20px 24px; border-radius: 16px; background: var(--panel); box-shadow: var(--lift); gap: 0.75rem;
+}
+.st-key-memory_short { margin-top: 0.75rem; }
+[class*="st-key-memory_item_"] { border-top: 1px solid var(--line); padding-top: 12px; flex-wrap: nowrap; }
+.memory-item p { margin: 6px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+.stApp .recent li {
+  margin: 0; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.recent b { color: var(--ink); margin-inline-end: 4px; }
+
+/* ---- Wide screens: evidence stays in view, the input lines up with the thread ---- */
+@media (min-width: 1100px) {
+  [data-testid="stColumn"]:has(.st-key-evidence) {
+    position: sticky; top: 3.25rem; align-self: flex-start; max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto; overscroll-behavior: contain; border-radius: 16px;
+  }
+  [data-testid="stBottomBlockContainer"] { max-width: 1320px; }
+  .stApp:has(.st-key-thread) [data-testid="stChatInput"] { max-width: 56%; }
+  .stApp:has(.st-key-welcome) [data-testid="stBottomBlockContainer"] { max-width: 1020px; }
+}
+
+@media (hover: hover) {
+  .st-key-conversations button:hover { background: #17434d; color: #fff; }
+  [class*="st-key-starter_"] button:hover {
+    box-shadow: 0 0 0 1.5px var(--petrol), 0 10px 24px -10px rgb(18 35 43 / 0.25);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stApp button:not(:disabled):active { transform: scale(0.96); }
+  .steps .step-running::before { animation: pulse 1.2s ease-in-out infinite alternate; }
+  @keyframes pulse { from { transform: scale(0.7); } to { transform: scale(1.1); } }
+}

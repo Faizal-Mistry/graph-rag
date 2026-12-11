@@ -1,0 +1,37 @@
+[server]
+headless = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+# Colours carry meaning throughout the app:
+#   teal  = holdings (CSV files)   ochre = filings (PDF files)   plum = memory
+# Keep them in sync with ui/assets/theme.css.
+[theme]
+base = "light"
+primaryColor = "#0E5A63"
+backgroundColor = "#F2F5F6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#12232B"
+linkColor = "#0B6E6A"
+borderColor = "#D5DEE1"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "10px"
+font = "'Schibsted Grotesk':https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap, 'Segoe UI', sans-serif"
+codeFont = "'Spline Sans Mono':https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400..600&display=swap, Consolas, monospace"
+headingFontSizes = ["2.1rem", "1.35rem", "1.05rem"]
+headingFontWeights = [700, 650, 650]
+codeFontSize = "0.8rem"
+
+[theme.sidebar]
+backgroundColor = "#0C3038"
+secondaryBackgroundColor = "#15424B"
+textColor = "#E4EEF0"
+borderColor = "#2A5862"
+primaryColor = "#7FD1CB"
+linkColor = "#A9E3DE"

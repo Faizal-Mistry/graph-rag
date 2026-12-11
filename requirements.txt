@@ -1,0 +1,22 @@
+# Core GraphRAG library from Neo4j (KG builder pipeline, retrievers, GraphRAG)
+# The [google-genai] extra pulls in the Gemini SDK used for the LLM + embeddings.
+neo4j-graphrag[google-genai]>=1.24,<2
+neo4j>=6.0,<7
+
+# Up-to-date CA certificates for verifying Neo4j Aura's TLS certificate
+# (the Windows certificate store may lack the root Aura uses)
+certifi>=2024.2.2
+
+# PDF parsing for the ingestion pipeline
+pypdf>=6.0
+
+# Config + terminal UX
+python-dotenv>=1.0
+rich>=13.0
+
+# Web app: FastAPI backend (served by uvicorn) and Streamlit frontend
+fastapi>=0.115
+uvicorn>=0.30
+streamlit>=1.68,<2
+httpx>=0.27
+tenacity>=8

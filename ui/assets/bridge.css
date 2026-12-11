@@ -1,0 +1,23 @@
+/* The company figure. Components are isolated from theme.css, so the colours are repeated here. */
+:host, .bridge-wrap {
+  --ink: #12232b; --muted: #52656e; --petrol-deep: #0c3038; --holdings: #0b6e6a; --filings: #95480b;
+}
+.bridge-wrap { overflow-x: auto; overscroll-behavior-x: contain; font-family: var(--st-font, "Segoe UI", sans-serif); }
+.bridge { display: block; width: 100%; min-width: 820px; height: auto; font-family: inherit; }
+.b-head { font-size: 15px; font-weight: 650; }
+.b-holdings { fill: var(--holdings); }
+.b-filings { fill: var(--filings); }
+.b-name { font-size: 14.5px; font-weight: 500; fill: var(--ink); }
+.b-note { font-size: 12.5px; fill: var(--muted); }
+.b-line { fill: none; stroke-linecap: round; }
+.b-line-holdings { stroke: #4fa8a2; stroke-opacity: 0.62; }
+.b-line-filings { stroke: #d08a45; stroke-opacity: 0.62; }
+.b-node { fill: var(--petrol-deep); }
+.b-company { font-size: 20px; font-weight: 700; fill: #fff; letter-spacing: -0.02em; }
+.b-ticker { font-size: 13px; fill: #a9c4ca; }
+/* Pointing at one holder or risk fades the others. */
+.b-row { transition: opacity 150ms ease-out; }
+.b-hit { fill: transparent; }
+@media (hover: hover) {
+  .bridge:has(.b-row:hover) .b-row:not(:hover) { opacity: 0.28; }
+}
