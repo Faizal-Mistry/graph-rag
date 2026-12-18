@@ -6,3 +6,6 @@ __pycache__/
 # Streamlit secrets and editor-generated files
 .streamlit/secrets.toml
 .github/modernize/
+
+# Credentials file downloaded from the Aura console
+Neo4j-*.txt
