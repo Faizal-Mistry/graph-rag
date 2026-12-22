@@ -451,6 +451,60 @@ def cmd_compare(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+# -------------------------------------------------------------------- backup
+def cmd_backup(settings: Settings, args: argparse.Namespace) -> int:
+    from .backup import DEFAULT_BACKUP, DEFAULT_FULL_BACKUP, BackupError, backup
+    from .clients import create_driver
+
+    out = Path(args.out) if args.out else (DEFAULT_FULL_BACKUP if args.with_memory else DEFAULT_BACKUP)
+    try:
+        with create_driver(settings) as driver:
+            result = backup(driver, settings, out, include_memory=args.with_memory)
+    except BackupError as exc:
+        console.print(f"[red]{escape(str(exc))}[/]")
+        return 1
+    what = "the knowledge graph and agent memory" if args.with_memory else "the knowledge graph (no agent memory)"
+    console.print(
+        f"Backed up {what}: {result['nodes']} nodes and {result['relationships']} relationships "
+        f"to [bold]{escape(str(out))}[/] ({result['bytes'] / 1024:,.0f} KB)."
+    )
+    return 0
+
+
+def cmd_restore(settings: Settings, args: argparse.Namespace) -> int:
+    from .backup import DEFAULT_BACKUP, BackupError, count_nodes, delete_everything, load, restore
+    from .clients import create_driver
+
+    path = Path(args.file) if args.file else DEFAULT_BACKUP
+    try:
+        document = load(path)
+        console.print(
+            f"Backup from {document['created']}: {len(document['nodes'])} nodes, "
+            f"{len(document['relationships'])} relationships, "
+            + ("with agent memory." if document["includes_memory"] else "without agent memory.")
+        )
+        with create_driver(settings) as driver:
+            existing = count_nodes(driver, settings)
+            if existing and args.replace:
+                if not args.yes:
+                    reply = input(
+                        f"This deletes all {existing} nodes in database '{settings.neo4j_database}', "
+                        "including agent memory, and puts the backup in their place. Type 'yes' to continue: "
+                    )
+                    if reply.strip().lower() != "yes":
+                        console.print("Cancelled.")
+                        return 1
+                delete_everything(driver, settings)
+            with console.status("Restoring..."):
+                result = restore(driver, settings, document)
+            console.print(f"[green]Restored[/] {result['nodes']} nodes and {result['relationships']} relationships.")
+            print_stats(driver, settings)
+    except BackupError as exc:
+        console.print(f"[red]{escape(str(exc))}[/]")
+        return 1
+    return 0
+
+
 # ----------------------------------------------------------------------- web
 def cmd_serve(settings: Settings, args: argparse.Namespace) -> int:
     """Run the FastAPI backend (uvicorn) and the Streamlit frontend together."""
@@ -573,6 +627,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("question", nargs="+")
     add_qa_options(p, with_mode=False)
     p.set_defaults(func=cmd_compare)
+
+    p = sub.add_parser("backup", help="save the graph to a file (no Gemini calls)")
+    p.add_argument("--with-memory", action="store_true",
+                   help="include agent memory; saved in backups/private/, which git ignores")
+    p.add_argument("--out", help="where to save (default: backups/graph-backup.json.gz)")
+    p.set_defaults(func=cmd_backup)
+
+    p = sub.add_parser("restore", help="load a backup into an empty database (no Gemini calls)")
+    p.add_argument("--file", help="backup to load (default: backups/graph-backup.json.gz)")
+    p.add_argument("--replace", action="store_true", help="delete what is in the database first")
+    p.add_argument("-y", "--yes", action="store_true", help="don't ask for confirmation with --replace")
+    p.set_defaults(func=cmd_restore)
 
     p = sub.add_parser("serve", help="start the web app: FastAPI backend + Streamlit frontend")
     p.add_argument("--api-port", type=int, default=8000)

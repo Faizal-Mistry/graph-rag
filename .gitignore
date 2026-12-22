@@ -9,3 +9,6 @@ __pycache__/
 
 # Credentials file downloaded from the Aura console
 Neo4j-*.txt
+
+# Backups that include agent memory (people's conversations): never published
+backups/private/

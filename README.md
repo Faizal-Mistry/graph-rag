@@ -131,6 +131,9 @@ graph rag/
 ├── .streamlit/config.toml       # colours, fonts, server settings
 ├── cypher/
 │   └── after_data_importer.cypher  # only needed with CSV_LOADER=console
+├── backups/
+│   ├── graph-backup.json.gz     # knowledge graph backup, kept in git (no agent memory)
+│   └── private/                 # backups that include memory; ignored by git
 └── src/graphrag_app/
     ├── config.py                # settings from .env
     ├── clients.py               # Neo4j driver, Gemini LLM (rate-paced), Gemini embedder
@@ -143,6 +146,7 @@ graph rag/
     ├── qa.py                    # message understanding, routing, GraphRAG generation, fallbacks
     ├── explore.py               # read-only queries for the Companies page
     ├── api.py                   # FastAPI backend
+    ├── backup.py                # backup and restore of the graph
     └── cli.py                   # terminal commands
 ```
 
@@ -416,6 +420,32 @@ More questions that need both sources, or facts from the PDFs:
 | How did NVIDIA's net income change from fiscal year 2022 to 2023? | fell from $9,752M to $4,368M |
 | What liabilities did PG&E report for each wildfire? | Dixie $1.175B, Kincade $1.025B, Zogg $400M, Mosquito $100M |
 | What was Tesla's revenue in 2023? | it should say it doesn't know: Tesla is not in the data |
+
+## Backup and restore
+
+Aura Free pauses an instance after **3 days without any write**, doesn't resume it by itself, and
+**deletes it after 30 days paused**. Free instances have no automatic backups. Rebuilding with
+`ingest` takes about 15 minutes and many Gemini calls, so this project keeps its own backup.
+
+```powershell
+python main.py backup                # knowledge graph only -> backups/graph-backup.json.gz
+python main.py backup --with-memory  # also agent memory   -> backups/private/full-backup.json.gz
+python main.py restore               # load backups/graph-backup.json.gz into an empty database
+python main.py restore --replace     # delete what is in the database first (asks to confirm)
+python main.py restore --file backups/private/full-backup.json.gz
+```
+
+- **No Gemini calls.** The backup includes the chunk embeddings, the indexes and the constraints,
+  so a restored graph answers questions straight away.
+- **`backups/graph-backup.json.gz` is committed to git** (under 1 MB). It contains only the data
+  from the PDFs and CSVs: no credentials, no agent memory, and file paths relative to the project.
+- **Backups with memory stay on your computer.** They contain people's conversations, so
+  `backups/private/` is git-ignored. Don't publish them.
+- **Restore into a new instance:** create it in the Aura console, put its details in `.env`, run
+  `python main.py check`, then `python main.py restore`.
+- **Keep it current:** run `backup` again after `ingest` or `load-csv`, and commit the new file.
+- To keep an instance from pausing, use the app with memory on every couple of days (saving a
+  conversation is a write), and check it says **Running** in the console before a demo.
 
 ## Known limitations
 
